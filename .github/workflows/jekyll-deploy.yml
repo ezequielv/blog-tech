@@ -35,9 +35,19 @@ jobs:
       #      ${{ runner.os }}-build-
       #      ${{ runner.os }}-
 
-      # 2020.12.04: updated using example from: https://github.com/actions/cache/blob/main/examples.md#ruby---bundler
+      # # 2020.12.04: updated using example from: https://github.com/actions/cache/blob/main/examples.md#ruby---bundler
+      # - name: Cache gems
+      #   uses: actions/cache@v2
+      #   with:
+      #     path: vendor/gems
+      #     key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile.lock') }}
+      #     restore-keys: |
+      #       ${{ runner.os }}-gems-
+
+      # 2027.01.01: updated using notice at: https://blog.github.com/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/#actions-cache-v1-v2-and-actions-toolkit-cache-package-closing-down
+      # 2027.01.01:  https://github.com/actions/cache/discussions/1510
       - name: Cache gems
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: vendor/gems
           key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile.lock') }}
